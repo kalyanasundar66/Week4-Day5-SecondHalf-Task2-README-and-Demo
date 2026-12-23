@@ -19,6 +19,7 @@ Upload a `.docx` file or submit an empty TXT file. Explain the 415 or 400 respon
 Explain limitations, fairness risks, human review and data privacy.
 
 ## Trainer questions
-**Can it be wrong?** Yes. It can miss or misinterpret information. We compare the output with the source resume, validate structured fields, test failure cases and require human review.
 
-**How do you stop bias?** No system can promise zero bias. We restrict matching to job-related evidence, avoid protected attributes, test across diverse formats and groups, monitor outcomes, and never use the score as the sole hiring decision.
+**Can it be wrong?** Yes. The model can miss a skill, misread experience or give a questionable score. Pydantic checks the structure and score range, not whether the content is true. My tests mock Gemini, so they do not measure accuracy. A person must compare the result with the original resume.
+
+**How do you stop bias?** I cannot stop it completely. I remove the candidate's name from the scoring prompt and tell the model to ignore protected characteristics. The extraction step still sees the full resume, and education or writing style can still hint at personal traits. I have not measured bias yet. Next I would score identical resumes with different names and backgrounds and compare the results.
