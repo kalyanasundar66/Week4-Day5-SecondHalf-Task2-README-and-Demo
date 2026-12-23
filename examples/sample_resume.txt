@@ -1,0 +1,18 @@
+﻿Name: Alex Kumar
+
+Professional Summary:
+Entry-level Python Developer.
+
+Skills:
+Python, SQL, Pandas, Machine Learning,
+FastAPI, Git, REST APIs.
+
+Experience:
+1 year internship experience.
+
+Education:
+Bachelor of Computer Applications.
+
+Projects:
+Developed a machine learning project
+using Python and Pandas.

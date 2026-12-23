@@ -1,0 +1,12 @@
+﻿Job Title: Python Developer
+
+Required Skills:
+Python, SQL, REST APIs, Git, FastAPI.
+
+Preferred Skills:
+Pandas, Machine Learning.
+
+Responsibilities:
+Develop Python applications,
+build REST APIs, work with databases,
+and write maintainable code.
