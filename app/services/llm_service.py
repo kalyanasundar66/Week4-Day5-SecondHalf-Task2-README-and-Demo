@@ -161,7 +161,7 @@ RULES:
 8. Return valid JSON only.
 
 RESUME:
-{resume_data.model_dump_json()}
+{resume_data.model_dump_json(exclude={"candidate_name"})}
 
 JOB DESCRIPTION:
 {job_description}

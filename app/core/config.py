@@ -15,10 +15,10 @@ GEMINI_MODEL = os.getenv(
 )
 
 # File upload configuration
-MAX_FILE_SIZE_MB = 5
+MAX_FILE_SIZE_MB = int(os.getenv("MAX_FILE_SIZE_MB", 5))
 
 # LLM retry configuration
-MAX_RETRIES = 3
+MAX_RETRIES = int(os.getenv("MAX_RETRIES", 3))
 
 # Estimated API pricing configuration
 COST_PER_MILLION_INPUT_TOKENS = float(
