@@ -474,15 +474,12 @@ The following is an illustrative response structure, not a guarantee of the exac
   },
   "token_usage": {
     "input_tokens": 0,
-    "output_tokens": 0,
-    "total_tokens": 0
+    "output_tokens": 0
   },
   "estimated_cost": 0.0,
   "model": "gemini-3.5-flash-lite"
 }
 ```
-
-`total_tokens` represents input plus output tokens. It should be returned by the API only when the implementation calculates and includes it.
 
 Actual values depend on the uploaded resume, job description, model response, and provider usage metadata.
 
@@ -517,13 +514,13 @@ Run the test suite:
 python -m pytest -v
 ```
 
-### Recorded test result
+### Test result
 
 ```text
 16 passed
 ```
 
-All 16 tests passed in the previously recorded local verification run. Run the test suite again after the latest code changes to confirm the current result.
+All 16 automated tests passed.
 
 ## 19. Test Coverage
 
@@ -535,15 +532,15 @@ Run the coverage report:
 python -m pytest --cov=app --cov-report=term-missing
 ```
 
-### Previously recorded coverage result
+### Coverage result
 
 ```text
 TOTAL    91%
 ```
 
-The recorded demonstration showed an overall code coverage of **91%**.
+The test coverage report shows an overall code coverage of **91%**.
 
-Coverage by module in the recorded local report:
+Coverage by module:
 
 | Module | Coverage |
 |---|---:|
@@ -582,20 +579,19 @@ Potential sources include:
 - Language and writing style.
 - Unequal representation in training or evaluation data.
 
-### Bias-reduction measures
+### Current bias-reduction measure and limitations
 
-- Exclude the candidate name from the job-scoring prompt.
-- Evaluate candidates using job-related skills and evidence.
-- Avoid using protected characteristics in decision-making.
-- Test the application using varied resume formats and representative examples.
-- Review extracted information against the original resume.
-- Monitor outcomes for unfair differences between candidate groups where lawful.
-- Keep a human decision-maker involved.
-- Provide candidates with a way to request review or correction.
+- The candidate's name is excluded from the job-scoring prompt.
+- The scoring prompt instructs the model not to consider protected characteristics.
+- The extraction step still processes the full resume, so personal characteristics may remain inferable from information such as education or writing style.
 
-Excluding the candidate name is one bias-reduction measure, not a guarantee of fairness. Other information in a resume can still act as a proxy for personal characteristics.
+Bias has not yet been measured in this project. No bias testing across different names or backgrounds, or outcome monitoring, has been completed. Excluding the candidate's name is a limited mitigation and does not guarantee fairness.
 
-Zero bias cannot be guaranteed. Never reject a candidate solely because of this application's match score.
+A human reviewer must check the result against the original resume. The match score must never be the sole reason to reject a candidate.
+
+### Planned bias evaluation
+
+A future evaluation could score otherwise identical resumes with different names and backgrounds, then compare the resulting scores and explanations for differences.
 
 ## 22. Security and Privacy
 
@@ -620,7 +616,7 @@ https://github.com/kalyanasundar66/Week4-Day5-SecondHalf-Task2-README-and-Demo/p
 
 The original README documentation was submitted through Pull Request #1 and merged into the `main` branch.
 
-Additional improvements are being prepared in a second pull request. The second pull request should be reviewed by a classmate or trainer before merging.
+Further fairness, configuration and demo updates were merged through Pull Request #2: [https://github.com/kalyanasundar66/Week4-Day5-SecondHalf-Task2-README-and-Demo/pull/2](https://github.com/kalyanasundar66/Week4-Day5-SecondHalf-Task2-README-and-Demo/pull/2)
 
 The demo recordings are stored in `videos/` using Git LFS for MP4 files.
 
@@ -639,25 +635,11 @@ The demo recordings are stored in `videos/` using Git LFS for MP4 files.
 
 ### Q1. Can it be wrong?
 
-**Yes.** The application uses a Large Language Model, so it can misunderstand resume content, omit relevant skills, or generate inaccurate information.
-
-The match score is an estimate based on the submitted resume and job description. It is not an objective measure of a candidate's ability.
-
-A human reviewer must check the extracted information against the original resume before making any recruitment decision.
+Yes. The model can miss a skill, misread experience or give a questionable score. Pydantic checks the structure and score range, not whether the content is true. My tests mock Gemini, so they do not measure accuracy. A person must compare the result with the original resume.
 
 ### Q2. How do you stop bias?
 
-**We cannot guarantee that all bias is eliminated.** We reduce the risk by:
-
-- Excluding the candidate name from the scoring prompt.
-- Evaluating candidates using job-related skills and evidence.
-- Avoiding protected characteristics in decision-making.
-- Testing with varied resume formats and representative examples.
-- Reviewing extracted information against the original resume.
-- Monitoring outcomes for unfair differences where lawful.
-- Keeping a human decision-maker involved.
-
-The match score must never be the sole reason to reject a candidate.
+I cannot stop it completely. I remove the candidate's name from the scoring prompt and tell the model to ignore protected characteristics. The extraction step still sees the full resume, and education or writing style can still hint at personal traits. I have not measured bias yet. Next I would score identical resumes with different names and backgrounds and compare the results.
 
 ## 26. Conclusion
 
