@@ -34,7 +34,7 @@ The API returns candidate details, extracted skills, a job-match score, matched 
 22. [Security and Privacy](#22-security-and-privacy)
 23. [GitHub Repository and Pull Request](#23-github-repository-and-pull-request)
 24. [Future Improvements](#24-future-improvements)
-25. [Conclusion](#25-conclusion)
+25. [Trainer Questions and Answers](#25-trainer-questions-and-answers)\n26. [Conclusion](#26-conclusion)
 
 ---
 
@@ -91,6 +91,16 @@ The completed project demonstration is approximately **five minutes** and contai
 | Video 4 | 0:35 | Pydantic schemas and PDF/TXT text extraction implementation |
 | Video 5 | 0:41 | Pytest execution, 16 passing tests, and 91% code coverage |
 | Video 6 | 0:36 | GitHub repository, README, merged pull request, and project conclusion |
+
+### Complete Demo Recording
+
+[Watch the complete AI Resume Analyzer demo](videos/Video.mp4)
+
+The MP4 is stored in this repository using **Git Large File Storage (Git LFS)**. If GitHub displays the video preview, use the link above to open it. The video file is approximately 125 MB.
+
+### Failure-case demonstration for the trainer
+
+The API's documented unsupported-file scenario returns **HTTP 415 Unsupported Media Type**. To demonstrate it, upload the repository's `examples/wrong_resume.docx` file to `POST /analyze` and show the response. Make sure this failure case is shown in the final recording or demonstrate it live to the trainer; the repository confirms the example file exists, but the video contents have not been independently reviewed here.
 
 ### Video 1 — Resume Analysis Using Swagger UI
 
@@ -230,7 +240,7 @@ https://github.com/kalyanasundar66/Week4-Day5-SecondHalf-Task2-README-and-Demo/p
 ## 7. Project Structure
 
 ```text
-README and Demo/
+Week4-Day5-SecondHalf-Task2-README-and-Demo/
 │
 ├── app/
 │   ├── __init__.py
@@ -247,24 +257,35 @@ README and Demo/
 │   └── utils/
 │       └── text_extractor.py
 │
+├── docs/
+│   ├── DEMO_CHECKLIST.md
+│   ├── DEMO_SCRIPT.md
+│   ├── PR_CHECKLIST.md
+│   └── TEST_RESULTS.md
+│
+├── examples/
+│   ├── empty_resume.txt
+│   ├── job_description.txt
+│   ├── sample_resume.txt
+│   └── wrong_resume.docx
+│
+├── scripts/
+│   ├── demo_request.ps1
+│   └── run_demo.ps1
+│
 ├── tests/
+│   ├── __init__.py
 │   ├── test_analyzer.py
 │   ├── test_api.py
 │   ├── test_api_errors.py
 │   ├── test_llm_service.py
 │   └── test_text_extractor.py
 │
-├── examples/
-│   ├── sample_resume.txt
-│   └── job_description.txt
-│
-├── docs/
-│   └── TEST_RESULTS.md
-│
-├── scripts/
-├── screenshots/
 ├── videos/
+│   └── Video.mp4
+│
 ├── .env.example
+├── .gitattributes
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -340,8 +361,9 @@ Open `.env` and add your own Gemini API key.
 The `.env.example` file should contain the configuration keys expected by the application:
 
 ```env
-GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_API_KEY=replace_with_your_own_key
 GEMINI_MODEL=gemini-3.5-flash-lite
+MAX_FILE_SIZE_MB=5
 MAX_RETRIES=3
 COST_PER_MILLION_INPUT_TOKENS=0
 COST_PER_MILLION_OUTPUT_TOKENS=0
@@ -590,7 +612,7 @@ https://github.com/kalyanasundar66/Week4-Day5-SecondHalf-Task2-README-and-Demo
 **Merged pull request:**  
 https://github.com/kalyanasundar66/Week4-Day5-SecondHalf-Task2-README-and-Demo/pull/1
 
-The documentation review was completed through a pull request and merged into the main branch. The final video demonstration includes the GitHub repository, README documentation, and merged pull request.
+The README documentation was submitted through Pull Request #1 and merged into the `main` branch. The demo recording is stored at `videos/Video.mp4` using Git LFS. The pull request is merged; this does not by itself establish that an independent reviewer approved it.
 
 ## 24. Future Improvements
 
@@ -603,7 +625,26 @@ The documentation review was completed through a pull request and merged into th
 - Add monitoring and production deployment safeguards.
 - Improve accessibility and candidate review workflows.
 
-## 25. Conclusion
+## 25. Trainer Questions and Answers
+
+### Q1. Can it be wrong?
+
+**Yes.** The application uses a Large Language Model, so it can misunderstand resume content, omit relevant skills, or generate inaccurate information. The match score is an estimate based on the submitted resume and job description; it is not an objective measure of a candidate's ability. A human reviewer must check the extracted information against the original resume before making any recruitment decision.
+
+### Q2. How do you stop bias?
+
+**We cannot guarantee that all bias is eliminated.** We can reduce the risk by:
+
+- Evaluating candidates using job-related skills and evidence.
+- Avoiding protected characteristics in decision-making.
+- Testing with varied resume formats and representative examples.
+- Reviewing extracted information against the original resume.
+- Monitoring outcomes for unfair differences where lawful.
+- Keeping a human decision-maker involved.
+
+The match score must never be the sole reason to reject a candidate.
+
+## 26. Conclusion
 
 The AI Resume Analyzer demonstrates an end-to-end API workflow for resume text extraction, structured information validation, and job-description matching.
 
